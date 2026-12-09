@@ -4391,6 +4391,7 @@ this repository contains the full copyright notices and license terms. -->
             <field name="credit_note_account" ref="pgc_4750_child"/>
             <field name="sequence" eval="1030"/>
             <field name="deducible" eval="True"/>
+            <field name="legal_notice">Arts. 20 y 90 de la Ley 37/1992, de 28 de diciembre.</field>
         </record>
         <record model="account.tax.template" id="iva_rep_ex_ser">
             <field name="name">IVA Exento (Servicios)</field>
@@ -4406,6 +4407,7 @@ this repository contains the full copyright notices and license terms. -->
             <field name="credit_note_account" ref="pgc_4750_child"/>
             <field name="sequence" eval="1030"/>
             <field name="deducible" eval="True"/>
+            <field name="legal_notice">Arts. 20 y 90 de la Ley 37/1992, de 28 de diciembre.</field>
         </record>
         <record model="account.tax.template" id="iva_rep_ex_bi">
             <field name="name">IVA Exento (Bienes de inversión)</field>
@@ -4421,6 +4423,7 @@ this repository contains the full copyright notices and license terms. -->
             <field name="credit_note_account" ref="pgc_4750_child"/>
             <field name="sequence" eval="1030"/>
             <field name="deducible" eval="True"/>
+            <field name="legal_notice">Arts. 20 y 90 de la Ley 37/1992, de 28 de diciembre.</field>
         </record>
         <record model="account.tax.template" id="iva_rep_ex_form">
             <field name="name">IVA Exento Formación</field>
@@ -4660,54 +4663,6 @@ this repository contains the full copyright notices and license terms. -->
             <field name="recargo_equivalencia_related_tax" ref="re_52"/>
         </record>
 
-        <record model="account.tax.template" id="iva_rep_4_exento">
-            <field name="name">IVA 4% Exento (Bienes corrientes)</field>
-            <field name="description">IVA 4% Exento (Bienes corrientes)</field>
-            <field name="account" ref="pgc_0"/>
-            <field name="group" ref="tax_group_sale"/>
-            <field name="type">percentage</field>
-            <field name="isp" eval="False"/>
-            <field name="service" eval="False"/>
-            <field name="tax_kind">vat</field>
-            <field name="rate" eval="Decimal('0.04')"/>
-            <field name="invoice_account" ref="pgc_7000_child"/>
-            <field name="credit_note_account" ref="pgc_7000_child"/>
-            <field name="sequence" eval="1020"/>
-            <field name="start_date">2012-09-01</field>
-            <field name="deducible" eval="True"/>
-        </record>
-        <record model="account.tax.template" id="iva_rep_4_exento_ser">
-            <field name="name">IVA 4% Exento (Servicios)</field>
-            <field name="description">IVA 4% Exento (Servicios)</field>
-            <field name="account" ref="pgc_0"/>
-            <field name="group" ref="tax_group_sale"/>
-            <field name="type">percentage</field>
-            <field name="isp" eval="False"/>
-            <field name="service" eval="True"/>
-            <field name="tax_kind">vat</field>
-            <field name="rate" eval="Decimal('0.04')"/>
-            <field name="invoice_account" ref="pgc_7000_child"/>
-            <field name="credit_note_account" ref="pgc_7000_child"/>
-            <field name="sequence" eval="1020"/>
-            <field name="start_date">2012-09-01</field>
-            <field name="deducible" eval="True"/>
-        </record>
-        <record model="account.tax.template" id="iva_rep_4_exento_bi">
-            <field name="name">IVA 4% Exento (Bienes de inversión)</field>
-            <field name="description">IVA 4% Exento (Bienes de inversión)</field>
-            <field name="account" ref="pgc_0"/>
-            <field name="group" ref="tax_group_sale"/>
-            <field name="type">percentage</field>
-            <field name="isp" eval="False"/>
-            <field name="service" eval="False"/>
-            <field name="tax_kind">vat</field>
-            <field name="rate" eval="Decimal('0.04')"/>
-            <field name="invoice_account" ref="pgc_7000_child"/>
-            <field name="credit_note_account" ref="pgc_7000_child"/>
-            <field name="sequence" eval="1020"/>
-            <field name="start_date">2012-09-01</field>
-            <field name="deducible" eval="True"/>
-        </record>
         <record model="account.tax.template" id="iva_rep_5_exento">
             <field name="name">IVA 5% Exento</field>
             <field name="description">IVA 5% Exento</field>
@@ -4725,104 +4680,8 @@ this repository contains the full copyright notices and license terms. -->
             <field name="end_date">2024-09-30</field>
             <field name="deducible" eval="True"/>
         </record>
-        <record model="account.tax.template" id="iva_rep_10_exento">
-            <field name="name">IVA 10% Exento (Bienes corrientes)</field>
-            <field name="description">IVA 10% Exento (Bienes corrientes)</field>
-            <field name="account" ref="pgc_0"/>
-            <field name="group" ref="tax_group_sale"/>
-            <field name="type">percentage</field>
-            <field name="isp" eval="False"/>
-            <field name="service" eval="False"/>
-            <field name="tax_kind">vat</field>
-            <field name="rate" eval="Decimal('0.1')"/>
-            <field name="invoice_account" ref="pgc_7000_child"/>
-            <field name="credit_note_account" ref="pgc_7000_child"/>
-            <field name="sequence" eval="1010"/>
-            <field name="start_date">2012-09-01</field>
-            <field name="deducible" eval="True"/>
-        </record>
-        <record model="account.tax.template" id="iva_rep_10_exento_ser">
-            <field name="name">IVA 10% Exento (Servicios)</field>
-            <field name="description">IVA 10% Exento (Servicios)</field>
-            <field name="account" ref="pgc_0"/>
-            <field name="group" ref="tax_group_sale"/>
-            <field name="type">percentage</field>
-            <field name="isp" eval="False"/>
-            <field name="service" eval="True"/>
-            <field name="tax_kind">vat</field>
-            <field name="rate" eval="Decimal('0.1')"/>
-            <field name="invoice_account" ref="pgc_7000_child"/>
-            <field name="credit_note_account" ref="pgc_7000_child"/>
-            <field name="sequence" eval="1010"/>
-            <field name="start_date">2012-09-01</field>
-            <field name="deducible" eval="True"/>
-        </record>
-        <record model="account.tax.template" id="iva_rep_10_exento_bi">
-            <field name="name">IVA 10% Exento (Bienes de inversión)</field>
-            <field name="description">IVA 10% Exento (Bienes de inversión)</field>
-            <field name="account" ref="pgc_0"/>
-            <field name="group" ref="tax_group_sale"/>
-            <field name="type">percentage</field>
-            <field name="isp" eval="False"/>
-            <field name="service" eval="False"/>
-            <field name="tax_kind">vat</field>
-            <field name="rate" eval="Decimal('0.1')"/>
-            <field name="invoice_account" ref="pgc_7000_child"/>
-            <field name="credit_note_account" ref="pgc_7000_child"/>
-            <field name="sequence" eval="1010"/>
-            <field name="start_date">2012-09-01</field>
-            <field name="deducible" eval="True"/>
-        </record>
-        <record model="account.tax.template" id="iva_rep_21_exento">
-            <field name="name">IVA 21% Exento (Bienes corrientes)</field>
-            <field name="description">IVA 21% Exento (Bienes corrientes)</field>
-            <field name="account" ref="pgc_0"/>
-            <field name="group" ref="tax_group_sale"/>
-            <field name="type">percentage</field>
-            <field name="isp" eval="False"/>
-            <field name="service" eval="False"/>
-            <field name="tax_kind">vat</field>
-            <field name="rate" eval="Decimal('0.21')"/>
-            <field name="invoice_account" ref="pgc_7000_child"/>
-            <field name="credit_note_account" ref="pgc_7000_child"/>
-            <field name="sequence" eval="1000"/>
-            <field name="start_date">2012-09-01</field>
-            <field name="deducible" eval="True"/>
-        </record>
 
-        <record model="account.tax.template" id="iva_rep_21_exento_ser">
-            <field name="name">IVA 21% Exento (Servicios)</field>
-            <field name="description">IVA 21% Exento (Servicios)</field>
-            <field name="account" ref="pgc_0"/>
-            <field name="group" ref="tax_group_sale"/>
-            <field name="type">percentage</field>
-            <field name="isp" eval="False"/>
-            <field name="service" eval="True"/>
-            <field name="tax_kind">vat</field>
-            <field name="rate" eval="Decimal('0.21')"/>
-            <field name="invoice_account" ref="pgc_7000_child"/>
-            <field name="credit_note_account" ref="pgc_7000_child"/>
-            <field name="sequence" eval="1000"/>
-            <field name="start_date">2012-09-01</field>
-            <field name="deducible" eval="True"/>
-        </record>
 
-        <record model="account.tax.template" id="iva_rep_21_exento_bi">
-            <field name="name">IVA 21% Exento (Bienes de inversión)</field>
-            <field name="description">IVA 21% Exento (Bienes de inversión)</field>
-            <field name="account" ref="pgc_0"/>
-            <field name="group" ref="tax_group_sale"/>
-            <field name="type">percentage</field>
-            <field name="isp" eval="False"/>
-            <field name="service" eval="False"/>
-            <field name="tax_kind">vat</field>
-            <field name="rate" eval="Decimal('0.21')"/>
-            <field name="invoice_account" ref="pgc_7000_child"/>
-            <field name="credit_note_account" ref="pgc_7000_child"/>
-            <field name="sequence" eval="1000"/>
-            <field name="start_date">2012-09-01</field>
-            <field name="deducible" eval="True"/>
-        </record>
 
         <record model="account.tax.template" id="iva_sop_alq_ex">
             <field name="name">IVA Deducible alquiler vivienda exento</field>
