@@ -3,7 +3,9 @@
 # this repository contains the full copyright notices and license terms.
 
 from datetime import date
-from trytond.tests.test_tryton import ModuleTestCase, with_transaction
+from unittest.mock import patch
+from trytond.tests.test_tryton import (
+    DB_NAME, USER, ModuleTestCase, activate_module, with_transaction)
 from trytond.pool import Pool
 from trytond.pyson import Eval
 from trytond.transaction import Transaction
@@ -89,6 +91,24 @@ class AccountEsTestCase(CompanyTestMixin, ModuleTestCase):
     module = 'account_es'
     extras = ['account_payment', 'account_product_accounting']
 
+    @classmethod
+    def setUpClass(cls):
+        # The tax rules look up Spain and its subdivisions during activation.
+        with patch.multiple(cls, module='country', extras=None):
+            super().setUpClass()
+        with Transaction().start(DB_NAME, USER):
+            pool = Pool()
+            Country = pool.get('country.country')
+            Subdivision = pool.get('country.subdivision')
+            spain = Country(name='Spain', code='ES', code3='ESP')
+            spain.subdivisions = [
+                Subdivision(name='Ceuta', code='ES-CE'),
+                Subdivision(name='Melilla', code='ES-ML'),
+                Subdivision(name='Canarias', code='ES-CN'),
+                ]
+            spain.save()
+        activate_module([cls.module, *cls.extras], lang=cls.language)
+
     @with_transaction()
     def test_account_product_accounting_domain(self):
         'Test account_expense domain for product template accounting'
@@ -140,6 +160,11 @@ class AccountEsTestCase(CompanyTestMixin, ModuleTestCase):
         Address = pool.get('party.address')
         TaxCode = pool.get('account.tax.code')
         cursor = Transaction().connection.cursor()
+        historical_tax_dates = {
+            'irpf_45': date(2020, 12, 31),
+            'irpf_sale_45': date(2020, 12, 31),
+            'iva_sop_5': date(2024, 9, 30),
+            }
 
         company = create_company()
         with set_company(company):
@@ -235,6 +260,7 @@ class AccountEsTestCase(CompanyTestMixin, ModuleTestCase):
                         line.unit_price = Decimal('100.00')
                         line.on_change_with_amount()
                         template, tax = get_tax(xml_tax)
+                        line.taxes_date = historical_tax_dates.get(xml_tax)
                         line.taxes = [tax]
                         invoice.lines = [line]
                         invoice.invoice_date = date.today()
@@ -243,10 +269,11 @@ class AccountEsTestCase(CompanyTestMixin, ModuleTestCase):
                         invoice.on_change_lines()
                         invoice.save()
                         Invoice.post([invoice])
+                        case = (tax.name, in_out, credit_invoice)
                         self.assertEqual(invoice.tax_amount,
-                            tax_result[key][type_]['tax'])
+                            tax_result[key][type_]['tax'], case)
                         self.assertEqual(invoice.untaxed_amount,
-                            tax_result[key][type_]['base'])
+                            tax_result[key][type_]['base'], case)
 
                         xml_codes = list(
                             tax_result[key][type_]['codes'].keys())
@@ -385,6 +412,12 @@ class AccountEsTestCase(CompanyTestMixin, ModuleTestCase):
                 self.assertEqual(line.taxes_deductible_rate, Decimal('0'))
                 self.assertEqual({t.id for t in line.taxes}, {tax.id})
                 self.assertEqual(amount, Decimal('121.00'))
+
+                with self.subTest(deductible_rate='25%'):
+                    line.taxes_deductible_rate = Decimal('0.25')
+                    invoice_tax, = line._get_taxes().values()
+                    self.assertEqual(invoice_tax.amount, Decimal('5.25'))
+                line.taxes_deductible_rate = Decimal('0')
 
                 invoice.lines = [line]
                 invoice.invoice_date = date.today()
