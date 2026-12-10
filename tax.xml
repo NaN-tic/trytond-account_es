@@ -4688,6 +4688,7 @@ this repository contains the full copyright notices and license terms. -->
             <field name="credit_note_account" ref="pgc_4750_child"/>
             <field name="sequence" eval="1070"/>
             <field name="deducible" eval="True"/>
+            <field name="legal_notice">Arrendamiento de vivienda exento de IVA en virtud del artículo 20.Uno.23.º b) de la Ley 37/1992.</field>
         </record>
 
         <!-- Capital goods status belongs to the buyer for purchases and to
