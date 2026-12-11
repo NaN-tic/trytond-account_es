@@ -76,11 +76,6 @@ class InvoiceLine(metaclass=PoolMeta):
         return domain
 
     def _compute_taxes(self):
-        ppol = Pool()
-        Currency = ppol.get('currency.currency')
-        TaxLine = ppol.get('account.tax.line')
-        Tax = ppol.get('account.tax')
-
         tax_lines = super()._compute_taxes()
         context = Transaction().context
         if (getattr(self, 'invoice', None)
@@ -94,22 +89,19 @@ class InvoiceLine(metaclass=PoolMeta):
             else:
                 deductible_rate = getattr(self, 'taxes_deductible_rate', 1)
             if deductible_rate is not None and deductible_rate != 1:
+                posted_bases = {line.tax: line.amount for line in tax_lines
+                    if line.type == 'base'}
                 with Transaction().set_context(_deductible_rate=1):
-                    taxes = self._get_taxes().values()
-                for tax_vals in taxes:
-                    tax = Tax(tax_vals.tax)
-                    if tax.tax_kind != 'vat':
+                    full_tax_lines = super()._compute_taxes()
+                for tax_line in full_tax_lines:
+                    if (tax_line.type != 'base'
+                            or tax_line.tax.tax_kind != 'vat'):
                         continue
-                    base = tax_vals.base * deductible_rate
-                    with Transaction().set_context(
-                            date=self.invoice.currency_date):
-                        base = Currency.compute(
-                            self.invoice.currency, base,
-                            self.invoice.company.currency)
-                    tax_line = TaxLine()
-                    tax_line.amount = base
-                    tax_line.type = 'base'
-                    tax_line.tax = tax_vals.tax
+                    if deductible_rate:
+                        # Complete the VAT base after currency rounding.
+                        tax_line.amount -= posted_bases.get(tax_line.tax, 0)
+                    else:
+                        tax_line.amount = Decimal(0)
                     tax_lines.append(tax_line)
         return tax_lines
 
@@ -143,7 +135,7 @@ class InvoiceLine(metaclass=PoolMeta):
         if deductible_rate != 0:
             result.append((
                     vat_taxes,
-                    unit_price * (1 - deductible_rate),
+                    unit_price * deductible_rate,
                     quantity,
                     tax_date,
                     ))
