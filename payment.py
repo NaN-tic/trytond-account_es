@@ -251,13 +251,11 @@ class CreatePaymentGroup(Wizard):
         PayLine = pool.get('account.move.line.pay', type='wizard')
         ProcessPayment = pool.get('account.payment.process', type='wizard')
 
-        session_id, _, _ = PayLine.create()
-        payline = PayLine(session_id)
+        payline = PayLine()
         payline.start.date = self.start.planned_date
         payline.ask_journal.journal = self.start.journal
         payline.ask_journal.journals = [self.start.journal]
         action, data = payline.do_pay(action)
-        PayLine.delete(session_id)
         payments = Payment.browse(data['res_id'])
         # Warn when submitting, approving or proceeding payment with reconciled line
         Payment._check_reconciled(payments)
@@ -270,11 +268,9 @@ class CreatePaymentGroup(Wizard):
 
         with Transaction().set_context(active_id=None, active_ids=data['res_id'],
                 active_model='account.payment'):
-            session_id, _, _ = ProcessPayment.create()
-            processpayment = ProcessPayment(session_id)
+            processpayment = ProcessPayment()
             processpayment.start.planned_date = self.start.planned_date
             action, data = processpayment.do_process(action)
-            ProcessPayment.delete(session_id)
             return action, data
 
 

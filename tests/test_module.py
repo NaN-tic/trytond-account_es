@@ -25,8 +25,7 @@ def create_chart(company, tax=False):
     template = AccountTemplate(ModelData.get_id(
             'account_es', 'pgc_0'))
 
-    session_id, _, _ = CreateChart.create()
-    create_chart = CreateChart(session_id)
+    create_chart = CreateChart()
     create_chart.account.account_template = template
     create_chart.account.company = company
     create_chart.transition_create_account()
