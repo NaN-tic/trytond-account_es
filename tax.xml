@@ -2391,6 +2391,22 @@ this repository contains the full copyright notices and license terms. -->
             <field name="deducible" eval="True"/>
             <field name="legal_notice">Operación intracomunitaria sujeta al artículo 25 de la Ley 37/1992 del Impuesto sobre el Valor Añadido.</field>
         </record>
+        <record model="account.tax.template" id="iva_IC_compras_exento_dda_bc">
+            <field name="name">IVA intracomunitario exento - Depósitos fiscales art. 26.Uno LIVA (Bienes corrientes)</field>
+            <field name="description">IVA intracomunitario exento - Depósitos fiscales art. 26.Uno LIVA (Bienes corrientes)</field>
+            <field name="account" ref="pgc_0"/>
+            <field name="group" ref="tax_group_purchase"/>
+            <field name="type">percentage</field>
+            <field name="isp" eval="False"/>
+            <field name="service" eval="False"/>
+            <field name="tax_kind">vat</field>
+            <field name="rate" eval="Decimal('0.0')"/>
+            <field name="invoice_account" ref="pgc_4700_child"/>
+            <field name="credit_note_account" ref="pgc_4700_child"/>
+            <field name="sequence" eval="2240"/>
+            <field name="deducible" eval="False"/>
+            <field name="legal_notice">Adquisición intracomunitaria exenta de IVA conforme al artículo 26.Uno, en relación con el artículo 24.Uno.1.º.f) y el anexo quinto, apartado a), de la Ley 37/1992 del Impuesto sobre el Valor Añadido.</field>
+        </record>
         <record model="account.tax.template" id="iva_IC_compras_2_bc">
             <field name="name">IVA 2% Intracomunitario (Bienes corrientes)</field>
             <field name="description">IVA 2% Intracomunitario (Bienes corrientes)</field>
