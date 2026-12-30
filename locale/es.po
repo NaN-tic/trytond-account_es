@@ -373,3 +373,19 @@ msgstr "Cancelar"
 msgctxt "wizard_button:account.payment.process,start,process:"
 msgid "Process"
 msgstr "Procesar"
+
+msgctxt "field:account.fiscalyear,code:"
+msgid "Code"
+msgstr "Código"
+
+msgctxt "field:account.tax,recargo_equivalencia:"
+msgid "Recargo Equivalencia"
+msgstr "Recargo de equivalencia"
+
+msgctxt "field:account.tax.template,recargo_equivalencia:"
+msgid "Recargo Equivalencia"
+msgstr "Recargo de equivalencia"
+
+msgctxt "model:account.move.line.create_payment_group.start,name:"
+msgid "Create Payment Group Start"
+msgstr "Inicio de la creación de un grupo de pagos"
