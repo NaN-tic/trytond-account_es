@@ -27,13 +27,23 @@ class Test(unittest.TestCase):
 
         today = datetime.date.today()
 
-        # Install modules
-        activate_modules([
-            'account_bank',
-            'account_es',
-            'account_payment_type',
-            'account_payment',
-            ])
+        # The tax rules look up Spain and its subdivisions during activation.
+        config = activate_modules('country')
+        Country = Model.get('country.country')
+        spain = Country(name='Spain', code='ES', code3='ESP')
+        spain.subdivisions.new(name='Ceuta', code='ES-CE')
+        spain.subdivisions.new(name='Melilla', code='ES-ML')
+        spain.subdivisions.new(name='Canarias', code='ES-CN')
+        spain.save()
+
+        Module = Model.get('ir.module')
+        modules = ['account_bank', 'account_es', 'account_payment_type',
+            'account_payment']
+        records = Module.find([('name', 'in', modules)])
+        self.assertCountEqual([record.name for record in records], modules)
+        Module.click(records, 'activate')
+        Wizard('ir.module.activate_upgrade').execute('upgrade')
+        Model.reset(config)
 
         # Create company
         _ = create_company()
