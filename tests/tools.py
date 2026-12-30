@@ -1,11 +1,37 @@
 # This file is part of Tryton.  The COPYRIGHT file at the top level of
 # this repository contains the full copyright notices and license terms.
 from functools import partial
+from unittest.mock import patch
 
 from proteus import Model, Wizard
 from proteus.config import get_config
 from trytond.modules.company.tests.tools import get_company
+from trytond.pool import Pool
+from trytond.tests.test_tryton import DB_NAME, USER, activate_module
 from trytond.tests.tools import activate_modules
+from trytond.transaction import Transaction
+
+
+class AccountEsTestMixin:
+    """Prepare Spanish territories before ModuleTestCase activates account_es."""
+
+    @classmethod
+    def setUpClass(cls):
+        with patch.multiple(cls, module='country', extras=None):
+            super().setUpClass()
+        with Transaction().start(DB_NAME, USER):
+            pool = Pool()
+            Country = pool.get('country.country')
+            Subdivision = pool.get('country.subdivision')
+            spain = Country(name='Spain', code='ES', code3='ESP')
+            spain.subdivisions = [
+                Subdivision(name='Ceuta', code='ES-CE'),
+                Subdivision(name='Melilla', code='ES-ML'),
+                Subdivision(name='Canarias', code='ES-CN'),
+                ]
+            spain.save()
+        modules = [cls.module, *(cls.extras or [])]
+        activate_module(modules, lang=cls.language)
 
 
 def activate_es_modules(modules):
