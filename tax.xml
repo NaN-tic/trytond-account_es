@@ -3601,8 +3601,8 @@ this repository contains the full copyright notices and license terms. -->
             <field name="service" eval="False"/>
             <field name="tax_kind">vat</field>
             <field name="rate" eval="Decimal('0.0')"/>
-            <field name="invoice_account" ref="pgc_4700_child"/>
-            <field name="credit_note_account" ref="pgc_4700_child"/>
+            <field name="invoice_account" ref="pgc_472000"/>
+            <field name="credit_note_account" ref="pgc_472000"/>
             <field name="sequence" eval="2240"/>
             <field name="deducible" eval="False"/>
             <field name="legal_notice">Adquisición intracomunitaria exenta de IVA conforme al artículo 26.Uno, en relación con el artículo 24.Uno.1.º.f) y el anexo quinto, apartado a), de la Ley 37/1992 del Impuesto sobre el Valor Añadido.</field>
@@ -11589,6 +11589,15 @@ this repository contains the full copyright notices and license terms. -->
             <field name="from_country" search="[('code', '=', 'ES')]"/>
             <field name="to_country" search="[('code', '=', 'ES')]"/>
         </record>
+        <record model="account.tax.rule.line.template" id="fptt_general_es_ex_art_24_1">
+            <field name="rule" ref="fp_general_purchase"/>
+            <field name="sequence" eval="130"/>
+            <field name="origin_tax" ref="iva_ex_art_24_1_purchase"/>
+            <field name="tax" ref="iva_ex_art_24_1_purchase"/>
+            <field name="group" ref="tax_group_purchase"/>
+            <field name="from_country" search="[('code', '=', 'ES')]"/>
+            <field name="to_country" search="[('code', '=', 'ES')]"/>
+        </record>
 
         <!-- Régimen General: España a España (Bienes de inversión) - Compras -->
         <record model="account.tax.rule.line.template" id="fptt_general_es_4_bi">
@@ -11791,6 +11800,15 @@ this repository contains the full copyright notices and license terms. -->
             <field name="sequence" eval="310"/>
             <field name="origin_tax" ref="iva_sop_21"/>
             <field name="tax" ref="iva_IC_compras_21_bc"/>
+            <field name="group" ref="tax_group_purchase"/>
+            <field name="from_organization" search="[('code', '=', 'EU')]"/>
+            <field name="to_country" search="[('code', '=', 'ES')]"/>
+        </record>
+        <record model="account.tax.rule.line.template" id="fptt_general_intra_exento_dda_bc">
+            <field name="rule" ref="fp_general_purchase"/>
+            <field name="sequence" eval="320"/>
+            <field name="origin_tax" ref="iva_ex_art_24_1_purchase"/>
+            <field name="tax" ref="iva_IC_compras_exento_dda_bc"/>
             <field name="group" ref="tax_group_purchase"/>
             <field name="from_organization" search="[('code', '=', 'EU')]"/>
             <field name="to_country" search="[('code', '=', 'ES')]"/>
