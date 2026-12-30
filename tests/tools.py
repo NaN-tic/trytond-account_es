@@ -34,10 +34,10 @@ class AccountEsTestMixin:
         activate_module(modules, lang=cls.language)
 
 
-def activate_es_modules(modules):
+def activate_es_modules(modules, *setup):
     """Load Spanish territories before account_es imports its tax rules."""
-    setup = partial(_activate_with_spain, sorted(modules))
-    return activate_modules('country', setup)
+    activate = partial(_activate_with_spain, sorted(modules))
+    return activate_modules('country', activate, *setup)
 
 
 def _activate_with_spain(modules, config):
